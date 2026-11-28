@@ -91,7 +91,7 @@ def fetch_jobs():
     querystring = {
         "limit": "15",
         "offset": "0",
-        "advanced_title_filter": "('Software Engineer' | Backend | Java | SDE) & ! (Test | QA | SDET | Automation | Support | Intern | Trainee | Lead | Freelance | Contract | Mobile | Tutor)",
+        "advanced_title_filter": "('Software Engineer' | 'Software Developer' | Backend | Java | SDE) & ! (Test | QA | SDET | Automation | Support | Intern | Trainee | Lead | Freelance | Contract | Mobile | Tutor | Staff | Principal | Architect | Manager | Director)",
         "advanced_organization_filter": "! ('Wells Fargo' | Infosys | TCS | 'Tata Consultancy Services' | Wipro | Cognizant | 'Tech Mahindra' | Accenture | Capgemini | HCL | IBM | LTIMindtree | Mindtree | Deloitte | PwC | EY | KPMG)",
         "location_filter": 'India -"Chennai"',
         "description_filter": "Java OR Python OR 'C++'",
@@ -99,7 +99,7 @@ def fetch_jobs():
         "agency": "false",
         "employees_gte": "10000",
         "include_ai": "true",
-        "ai_experience_level_filter": "0-2,2-5",
+        "ai_experience_level_filter": "2-5",
     }
 
     org_filter = build_org_filter()
@@ -170,7 +170,7 @@ def evaluate_and_tailor(client, job, base_cv, base_cl):
     CANDIDATE CONTEXT:
     - Name: Kaushal
     - Target Role: Backend Software Engineer / Full Stack Engineer.
-    - Current Experience: 1.5 YOE Java Developer.
+    - Current Experience: 2+ YOE Java Developer.
 
     VOICE & STYLE CONSTRAINTS:
     - Maintain the existing XYZ bullet point format (Action Verb + Quantifiable Metric + Technology Used).
@@ -512,7 +512,7 @@ def main():
                 seen_jobs[job_key] = {"title": job_title, "company": org_name, "seen_at": datetime.now(timezone.utc).isoformat()}
             continue
 
-        if not any(skill in skills for skill in target_skills):
+        if not any(target in skill for skill in skills for target in target_skills):
             print(f"[PRE-FILTER] Dropped: {job_title} at {org_name} | Reason: None of {target_skills} found in skills list ({skills}).")
             if not args.dry_run:
                 seen_jobs[job_key] = {"title": job_title, "company": org_name, "seen_at": datetime.now(timezone.utc).isoformat()}
