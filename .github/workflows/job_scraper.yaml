@@ -26,7 +26,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Setup Tectonic (LaTeX Compiler)
-        uses: wtfjoke/setup-tectonic@v4
+        uses: WtfJoke/setup-tectonic@v4
 
       - name: Restore Seen Jobs Cache
         uses: actions/cache@v6
