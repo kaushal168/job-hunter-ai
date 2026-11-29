@@ -12,12 +12,12 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
           cache: 'pip'
 
       - name: Install Python Dependencies
@@ -28,18 +28,22 @@ jobs:
       - name: Setup Tectonic (LaTeX Compiler)
         uses: WtfJoke/setup-tectonic@v4
 
-      - name: Inject Secure Templates
-        env:
-          BASE_CV: ${{ secrets.BASE_CV_TEX }}
-          BASE_CL: ${{ secrets.BASE_CL_TEX }}
-        run: |
-          echo "$BASE_CV" > cv.tex
-          echo "$BASE_CL" > cl.tex
+      - name: Restore Seen Jobs Cache
+        uses: actions/cache@v6
+        with:
+          path: seen_jobs.json
+          key: seen-jobs-${{ github.run_id }}
+          restore-keys: |
+            seen-jobs-
 
       - name: Run Job Pipeline
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MIN_MATCH_SCORE: ${{ vars.MIN_MATCH_SCORE }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          BASE_CV_TEX: ${{ secrets.BASE_CV_TEX }}
+          BASE_CL_TEX: ${{ secrets.BASE_CL_TEX }}
         run: python main.py

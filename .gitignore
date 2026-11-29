@@ -16,3 +16,7 @@ cl.tex
 # Generated PDFs and compiled LaTeX files
 *.pdf
 KaushalBaid_*.tex
+
+# Local state & tracking
+seen_jobs.json
+checklist.md
