@@ -287,9 +287,17 @@ def shorten_cover_letter_with_gemini(client, cl_tex, current_pages):
     return clean_latex_output(response.text)
 
 
+def make_tectonic_compatible(tex_string):
+    """Strips pdfTeX-only primitives (e.g. glyphtounicode) that fail under Tectonic/XeTeX."""
+    tex_string = re.sub(r"^\s*\\input\{glyphtounicode(?:\.tex)?\}\s*\r?\n?", "", tex_string, flags=re.MULTILINE)
+    tex_string = re.sub(r"^\s*\\pdfgentounicode\s*=\s*\d+\s*\r?\n?", "", tex_string, flags=re.MULTILINE)
+    return tex_string
+
+
 def compile_pdf(tex_string, filename_base):
     tex_filename = f"{filename_base}.tex"
     pdf_filename = f"{filename_base}.pdf"
+    tex_string = make_tectonic_compatible(tex_string)
 
     with open(tex_filename, "w", encoding="utf-8") as f:
         f.write(tex_string)
